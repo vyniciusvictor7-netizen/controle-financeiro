@@ -1,7 +1,7 @@
 class ControleFinanceiro():
     def __init__(self):
         self.movimentacoes = list()
-
+    
     def calcular_totais(self):
         entradas = 0
         saidas = 0
@@ -11,6 +11,11 @@ class ControleFinanceiro():
             elif n.tipo == 'saída':
                 saidas += n.valor
         return entradas, saidas
+
+    def saldo(self):
+        entradas, saidas = self.calcular_totais()
+        saldo_total = entradas - saidas
+        return saldo_total
     
     def adicionar(self, movimentacao):
         self.movimentacoes.append(movimentacao)
