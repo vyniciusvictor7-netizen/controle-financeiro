@@ -20,3 +20,9 @@ class ControleFinanceiro():
     def adicionar(self, movimentacao):
         self.movimentacoes.append(movimentacao)
 
+    def excluir(self, posicao):
+        if posicao < 1 or posicao >len(self.movimentacoes):
+            raise IndexError ('Essa movimentação não existe.')
+        self.movimentacoes.pop(posicao-1)
+            
+            
