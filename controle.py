@@ -25,4 +25,10 @@ class ControleFinanceiro():
             raise IndexError ('Essa movimentação não existe.')
         self.movimentacoes.pop(posicao-1)
             
-            
+    def filtrar_por_tipo(self, tipo):
+        tipos_filtrados = list()
+        for i, movimentacao in enumerate(self.movimentacoes, start= 1):
+            if movimentacao.tipo == tipo:
+                tipos_filtrados.append((i, movimentacao))
+        return tipos_filtrados
+
