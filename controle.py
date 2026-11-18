@@ -32,3 +32,9 @@ class ControleFinanceiro():
                 tipos_filtrados.append((i, movimentacao))
         return tipos_filtrados
 
+    def buscar(self, descricao, tipo):
+        resultado = list()
+        for i, movimentacao in enumerate(self.movimentacoes, start=1):
+            if movimentacao.descricao == descricao or movimentacao.tipo == tipo:
+                resultado.append((i, movimentacao))
+        return resultado 
