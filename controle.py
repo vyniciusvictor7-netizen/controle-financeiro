@@ -38,3 +38,15 @@ class ControleFinanceiro():
             if movimentacao.descricao == descricao or movimentacao.tipo == tipo:
                 resultado.append((i, movimentacao))
         return resultado 
+
+    def editar(self, posicao, descricao, valor, tipo):
+        if posicao < 1 or posicao >len(self.movimentacoes):
+            raise IndexError ('Essa movimentação não existe.')
+        movimentacao = self.movimentacoes[posicao - 1]
+        if descricao is not None:
+            movimentacao.descricao = descricao
+        if valor is not None:
+            movimentacao.valor = valor
+        if tipo is not None:
+            movimentacao.tipo = tipo
+        
