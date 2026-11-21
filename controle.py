@@ -1,3 +1,5 @@
+import dados_e_calculos
+
 class ControleFinanceiro():
     def __init__(self):
         self.movimentacoes = list()
@@ -49,4 +51,10 @@ class ControleFinanceiro():
             movimentacao.valor = valor
         if tipo is not None:
             movimentacao.tipo = tipo
+
+    def salvar(self):
+        lista_completa = list()
+        for item in self.movimentacoes:
+            lista_completa.append(item.para_dicionario())
+        dados_e_calculos.salvar_dados(lista_completa)
         
