@@ -27,20 +27,20 @@ def pedir_valor():
             print('\nValor invalido! Digite apenas numeros.\n')
             
 def filtrar_por_tipo():
-    if not lista_movimentacao:
+    if not controle.movimentacoes:
         print('\nNenhuma movimentação cadastrada.')
         return
     filtro = dados_e_calculos.normaliza_tipo(input('\nFiltrar lista por - [ENTRADA] / [SAÍDA]: '))
     while filtro is None:
         filtro = dados_e_calculos.normaliza_tipo(input('\nOpção inválida. Digite [ENTRADA] / [SAÍDA]: '))
-    encontrou = False
-
-    for i, mov in enumerate(lista_movimentacao, start=1):
-        if mov['Tipo'] == filtro:
-            mostrar_movimentacao(i,mov)
-            encontrou = True
-    if not encontrou:
+    tipos = controle.filtrar_por_tipo(filtro)
+    print()
+    for i, mov in tipos:
+        print(mov.texto_exibicao(i))
+    if not tipos:
         print('\nNenhuma movimentação encontrada.')
+
+        
 
 
 def buscar_movimentacao():
