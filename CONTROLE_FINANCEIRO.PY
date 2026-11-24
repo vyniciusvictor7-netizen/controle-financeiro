@@ -140,12 +140,13 @@ def mostrar_movimentacao(numero, mov):
     print(f'{numero}. {mov["Descricao"]} - R$ {mov["Valor"]:.2f} - {mov["Tipo"].capitalize()} - {data_br}')
 
 def listar_movimentacoes():
-    if not lista_movimentacao:
+    if not controle.movimentacoes:
         print('\nNenhuma movimentação cadastrada.')
     else:
         print('\n===== MOVIMENTAÇÕES =====\n')
-        for i, mov in enumerate(lista_movimentacao, start = 1):
-            mostrar_movimentacao(i,mov)
+        for i,objeto in enumerate(controle.movimentacoes, start= 1):
+            print(objeto.texto_exibicao(i))
+            
 
 def resumo():
     print('\n===== RESUMO =====\n')
