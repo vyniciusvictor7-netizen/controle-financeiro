@@ -40,25 +40,22 @@ def filtrar_por_tipo():
     if not tipos:
         print('\nNenhuma movimentação encontrada.')
 
-        
-
 
 def buscar_movimentacao():
-    if not lista_movimentacao:
+    if not controle.movimentacoes:
         print('\nNenhuma movimentação cadastrada.')
         return
     pesquisa = input('\nDigite a descrição exata ou o tipo: ').strip().lower()
     while not pesquisa:
-        pesquisa = input('\nDigite a descrição exata ou o tipo: ').strip().lower()
+        pesquisa = input('\nOpção inválida. Digite a descrição exata ou o tipo: ').strip().lower()
     tipo_pesquisado = dados_e_calculos.normaliza_tipo(pesquisa)
-    encontrou = False
-
-    for i, mov in enumerate(lista_movimentacao, start=1):
-        if pesquisa == mov['Descricao'] or tipo_pesquisado == mov['Tipo']:
-            mostrar_movimentacao(i,mov)
-            encontrou = True
-    if not encontrou:
-        print('\nNenhuma movimentação encontrada.')
+    descricao_tipo = controle.buscar(pesquisa,tipo_pesquisado)
+    print()
+    
+    for i, mov in descricao_tipo:
+        print(mov.texto_exibicao(i))
+    if not descricao_tipo:
+        print('Nenhuma movimentação encontrada.')
         
 def excluir_movimentacao():
     if not lista_movimentacao:
