@@ -150,10 +150,10 @@ def listar_movimentacoes():
 
 def resumo():
     print('\n===== RESUMO =====\n')
-    entradas, saidas = dados_e_calculos.calcular_totais(lista_movimentacao)
+    entradas, saidas = controle.calcular_totais()
     print(f'Total de entradas: R$ {entradas:.2f}')
     print(f'Total de saídas: R$ {saidas:.2f}')
-    print(f'Saldo: R$ {dados_e_calculos.saldo_total(lista_movimentacao):.2f}')
+    print(f'Saldo: R$ {controle.saldo():.2f}')
 
 def encerrar():
     print('\nPrograma encerrado.\n')        
