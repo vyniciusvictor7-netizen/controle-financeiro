@@ -14,7 +14,6 @@ def adicionar_movimentacao():
     controle.adicionar(objeto)
     controle.salvar()
 
-
 def pedir_valor():
     while True:
         try:
@@ -40,7 +39,6 @@ def filtrar_por_tipo():
     if not tipos:
         print('\nNenhuma movimentação encontrada.')
 
-
 def buscar_movimentacao():
     if not controle.movimentacoes:
         print('\nNenhuma movimentação cadastrada.')
@@ -58,26 +56,27 @@ def buscar_movimentacao():
         print('Nenhuma movimentação encontrada.')
         
 def excluir_movimentacao():
-    if not lista_movimentacao:
+    if not controle.movimentacoes:
         print('\nNenhuma movimentação cadastrada.')
         return
-    listar_movimentacoes() 
-    remover = pedir_posicao('\nQual movimentação voce quer remover: ')
-    lista_movimentacao.pop(remover - 1)
-    dados_e_calculos.salvar_dados(lista_movimentacao)
-    print('\nMovimentação removida com sucesso')     
-    
+    listar_movimentacoes()
+    while True:
+        try:
+            remover = pedir_posicao('\nQual movimentação voce quer remover: ')
+            controle.excluir(remover)
+            controle.salvar()
+            print('\nMovimentação removida com sucesso')  
+            break
+        except IndexError as erro:
+            print(erro)
+        
 def pedir_posicao(mensagem):
     while True:
         try:
             numero = int(input(mensagem))
-            if numero < 1 or numero > len(lista_movimentacao):
-                print('\nEssa movimentação não existe')
-                print('\nDigite novamente')
-            else:
-                return numero    
+            return numero    
         except ValueError:
-                print('\nOpção não existe digite novamente.')
+            print('\nOpção não existe digite novamente.')
 
 def editar_movimentacao():
     if not lista_movimentacao:
@@ -143,8 +142,7 @@ def listar_movimentacoes():
         print('\n===== MOVIMENTAÇÕES =====\n')
         for i,objeto in enumerate(controle.movimentacoes, start= 1):
             print(objeto.texto_exibicao(i))
-            
-
+          
 def resumo():
     print('\n===== RESUMO =====\n')
     entradas, saidas = controle.calcular_totais()
