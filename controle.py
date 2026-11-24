@@ -1,4 +1,5 @@
 import dados_e_calculos
+from movimentacao import Movimentacao
 
 class ControleFinanceiro():
     def __init__(self):
@@ -57,4 +58,12 @@ class ControleFinanceiro():
         for item in self.movimentacoes:
             lista_completa.append(item.para_dicionario())
         dados_e_calculos.salvar_dados(lista_completa)
+
+    def carregar(self):
+        self.movimentacoes = list()
+        for dados in dados_e_calculos.carregar_dados():
+            objeto = Movimentacao.de_dicionario(dados)
+            self.adicionar(objeto)
+            
+        
         
