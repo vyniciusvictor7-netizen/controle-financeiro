@@ -1,21 +1,19 @@
 from datetime import datetime
 import uuid
 import dados_e_calculos
+from controle import ControleFinanceiro
+from movimentacao import Movimentacao
 
 def adicionar_movimentacao(): 
-    movimentacao = dict()
-    movimentacao['Descricao'] = input('Descrição: ').strip().lower()
-    while not movimentacao['Descricao']:
-        movimentacao['Descricao'] = input('Descrição não pode ficar em branco, Digite alguma descrição: ').strip().lower()
+    descricao = input('Descrição: ').strip().lower()
+    while not descricao:
+        descricao = input('Descrição não pode ficar em branco, Digite alguma descrição: ').strip().lower()
     valor = pedir_valor()
     tipo = validar()
-    movimentacao['Valor'] = valor
-    movimentacao['Tipo'] = tipo
-    data = datetime.now()
-    movimentacao['DataHora'] = data.strftime('%Y-%m-%d %H:%M:%S')
-    movimentacao['ID'] = str(uuid.uuid4())
-    lista_movimentacao.append(movimentacao)
-    dados_e_calculos.salvar_dados(lista_movimentacao)
+    objeto = Movimentacao(descricao,valor,tipo)
+    controle.adicionar(objeto)
+    controle.salvar()
+
 
 def pedir_valor():
     while True:
@@ -174,6 +172,8 @@ menu = '''
 
 Escolha uma opção: '''
 if __name__ == "__main__":
+    controle = ControleFinanceiro()
+    controle.carregar()
     lista_movimentacao = dados_e_calculos.carregar_dados()
     while True:
         try:
@@ -187,7 +187,7 @@ if __name__ == "__main__":
         elif opcao == 2:
             listar_movimentacoes()
         elif opcao == 3:
-            print(f'Saldo: R$ {dados_e_calculos.saldo_total(lista_movimentacao):.2f}')
+            print(f'Saldo: R$ {controle.saldo():.2f}')
         elif opcao == 4:
             resumo()
         elif opcao == 5:
