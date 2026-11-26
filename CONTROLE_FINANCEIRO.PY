@@ -79,18 +79,24 @@ def pedir_posicao(mensagem):
             print('\nOpção não existe digite novamente.')
 
 def editar_movimentacao():
-    if not lista_movimentacao:
+    if not controle.movimentacoes:
         print('\nNenhuma movimentação cadastrada.')
         return
     listar_movimentacoes()
-    posicao = pedir_posicao('\nQual movimentação voce deseja editar: ')
-    nova_descricao = input('\nDigite a nova descrição: ').strip().lower()
+    while True:
+        try:
+            posicao = pedir_posicao('\nQual movimentação voce deseja editar: ')
+            controle.conferir(posicao)
+            nova_descricao = input('\nDigite a nova descrição: ').strip().lower()
+            break
+        except IndexError as erro:
+            print(erro) 
     if not nova_descricao:
-        print('\nA descrição não foi alterada.')
-    else:
-        lista_movimentacao[posicao - 1]['Descricao'] = nova_descricao
-        dados_e_calculos.salvar_dados(lista_movimentacao)
-        print('\nEdição concluída!')    
+        nova_descricao = None
+        print('\nA descrição não foi alterada.') 
+    controle.editar(posicao, nova_descricao, None, None)
+    controle.salvar()
+    
     while True:
         try:
             novo_valor = input('\nDigite o novo valor: ').strip().replace(',','.')
@@ -112,6 +118,7 @@ def editar_movimentacao():
         novo_tipo = input('\nDigite o novo tipo: ').strip()
         if not novo_tipo:
             print('\nO tipo não foi alterado.')
+            print('\nEdição concluída.')
             break
         else:
             novo_tipo = dados_e_calculos.normaliza_tipo(novo_tipo)
@@ -121,8 +128,9 @@ def editar_movimentacao():
             lista_movimentacao[posicao - 1]['Tipo'] = novo_tipo
             dados_e_calculos.salvar_dados(lista_movimentacao)
             print('\nO tipo foi alterado.')
+            print('\nEdição concluída.')
             break
-
+            
 def validar():    
     tipo = dados_e_calculos.normaliza_tipo(input('Tipo: '))
     while tipo is None:

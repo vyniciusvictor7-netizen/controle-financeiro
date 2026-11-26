@@ -24,8 +24,7 @@ class ControleFinanceiro():
         self.movimentacoes.append(movimentacao)
 
     def excluir(self, posicao):
-        if posicao < 1 or posicao >len(self.movimentacoes):
-            raise IndexError ('Essa movimentação não existe.')
+        self.conferir(posicao)
         self.movimentacoes.pop(posicao-1)
             
     def filtrar_por_tipo(self, tipo):
@@ -43,8 +42,7 @@ class ControleFinanceiro():
         return resultado 
 
     def editar(self, posicao, descricao, valor, tipo):
-        if posicao < 1 or posicao >len(self.movimentacoes):
-            raise IndexError ('Essa movimentação não existe.')
+        self.conferir(posicao)
         movimentacao = self.movimentacoes[posicao - 1]
         if descricao is not None:
             movimentacao.descricao = descricao
@@ -64,6 +62,10 @@ class ControleFinanceiro():
         for dados in dados_e_calculos.carregar_dados():
             objeto = Movimentacao.de_dicionario(dados)
             self.adicionar(objeto)
-            
+
+    def conferir(self, posicao):
+        if posicao < 1 or posicao > len(self.movimentacoes):
+            raise IndexError ('\nEssa movimentação não existe.')
+                  
         
         
