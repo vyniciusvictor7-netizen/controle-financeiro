@@ -1,5 +1,3 @@
-from datetime import datetime
-import uuid
 import dados_e_calculos
 from controle import ControleFinanceiro
 from movimentacao import Movimentacao
@@ -14,14 +12,20 @@ def adicionar_movimentacao():
     controle.adicionar(objeto)
     controle.salvar()
 
-def pedir_valor():
+def pedir_valor(frase = 'Digite o valor: ', aceita_vazio = False):
     while True:
         try:
-            valor = float(input('Digite o valor: ').replace(',','.'))
-            if valor <= 0:
-                print('\nDigite um valor maior que 0.')
-            else:
-                return valor
+            texto = input(frase).strip().replace(',','.')
+            if not texto:
+                if aceita_vazio:
+                    return None
+                print('\nValor não pode ficar em branco, digite um valor.\n')
+                continue
+            texto_convertido = float(texto)
+            if texto_convertido <= 0:
+                print('\nDigite um valor maior que 0\n')
+                continue
+            return texto_convertido
         except ValueError:
             print('\nValor invalido! Digite apenas numeros.\n')
             
@@ -94,42 +98,32 @@ def editar_movimentacao():
     if not nova_descricao:
         nova_descricao = None
         print('\nA descrição não foi alterada.') 
-    controle.editar(posicao, nova_descricao, None, None)
-    controle.salvar()
+    novo_valor = pedir_valor('\nDigite o novo valor: ', True)
+    if not novo_valor:
+        print('\nO valor não foi alterado.')       
+    
     
     while True:
-        try:
-            novo_valor = input('\nDigite o novo valor: ').strip().replace(',','.')
-            if not novo_valor:
-                print('\nO valor não foi alterado.')
-                break
-            else:
-                float_valor = float(novo_valor)
-                if float_valor <= 0:
-                    print('\nDigite um valor maior que 0')
-                else:
-                    lista_movimentacao[posicao -1]['Valor'] = float_valor
-                    print('\nValor alterado.')
-                    dados_e_calculos.salvar_dados(lista_movimentacao)
-                    break
-        except ValueError:
-            print('\nDigite um número válido.')
-    while True:
-        novo_tipo = input('\nDigite o novo tipo: ').strip()
-        if not novo_tipo:
+        texto_tipo = input('\nDigite o novo tipo: ').strip()
+        if not texto_tipo :
             print('\nO tipo não foi alterado.')
-            print('\nEdição concluída.')
+            novo_tipo = None
             break
-        else:
-            novo_tipo = dados_e_calculos.normaliza_tipo(novo_tipo)
-            while novo_tipo is None:
-                print('\nTipo inválido.')
-                novo_tipo = dados_e_calculos.normaliza_tipo(input('\nDigite Entrada ou Saída: '))
-            lista_movimentacao[posicao - 1]['Tipo'] = novo_tipo
-            dados_e_calculos.salvar_dados(lista_movimentacao)
-            print('\nO tipo foi alterado.')
-            print('\nEdição concluída.')
-            break
+        
+        novo_tipo = dados_e_calculos.normaliza_tipo(texto_tipo)
+        
+        if novo_tipo is None:
+            print('\nTipo inválido.')
+            continue
+        break
+    
+    if nova_descricao is None and novo_valor is None and novo_tipo is None:
+        print('\nNenhuma alteração foi feita.')
+    else:
+        controle.editar(posicao, nova_descricao, novo_valor, novo_tipo)
+        controle.salvar()
+        print('\nEdição concluída.')
+            
             
 def validar():    
     tipo = dados_e_calculos.normaliza_tipo(input('Tipo: '))
@@ -138,10 +132,6 @@ def validar():
         tipo = dados_e_calculos.normaliza_tipo(input('Digite Entrada ou Saída: '))
     return tipo
 
-def mostrar_movimentacao(numero, mov):
-    data = datetime.strptime(mov["DataHora"], "%Y-%m-%d %H:%M:%S")
-    data_br = data.strftime("%d/%m/%Y %H:%M")
-    print(f'{numero}. {mov["Descricao"]} - R$ {mov["Valor"]:.2f} - {mov["Tipo"].capitalize()} - {data_br}')
 
 def listar_movimentacoes():
     if not controle.movimentacoes:
@@ -153,7 +143,7 @@ def listar_movimentacoes():
           
 def resumo():
     print('\n===== RESUMO =====\n')
-    entradas, saidas = controle.calcular_totais()
+    entradas, saidas = controle.calcular_total()
     print(f'Total de entradas: R$ {entradas:.2f}')
     print(f'Total de saídas: R$ {saidas:.2f}')
     print(f'Saldo: R$ {controle.saldo():.2f}')

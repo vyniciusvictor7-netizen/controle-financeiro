@@ -5,7 +5,7 @@ class ControleFinanceiro():
     def __init__(self):
         self.movimentacoes = list()
     
-    def calcular_totais(self):
+    def calcular_total(self):
         entradas = 0
         saidas = 0
         for n in self.movimentacoes:
@@ -16,7 +16,7 @@ class ControleFinanceiro():
         return entradas, saidas
 
     def saldo(self):
-        entradas, saidas = self.calcular_totais()
+        entradas, saidas = self.calcular_total()
         saldo_total = entradas - saidas
         return saldo_total
     
