@@ -128,8 +128,8 @@ def editar_movimentacao():
 def validar():    
     tipo = dados_e_calculos.normaliza_tipo(input('Tipo: '))
     while tipo is None:
-        print('Tipo inválido')
-        tipo = dados_e_calculos.normaliza_tipo(input('Digite Entrada ou Saída: '))
+        print('\nTipo inválido')
+        tipo = dados_e_calculos.normaliza_tipo(input('\nDigite Entrada ou Saída: '))
     return tipo
 
 
