@@ -168,7 +168,6 @@ Escolha uma opção: '''
 if __name__ == "__main__":
     controle = ControleFinanceiro()
     controle.carregar()
-    lista_movimentacao = dados_e_calculos.carregar_dados()
     while True:
         try:
             opcao = int(input(menu))
