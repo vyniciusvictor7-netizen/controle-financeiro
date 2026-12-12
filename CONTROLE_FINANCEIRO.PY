@@ -1,4 +1,4 @@
-import dados_e_calculos
+import arquivo_json
 from controle import ControleFinanceiro
 from movimentacao import Movimentacao
 
@@ -33,9 +33,9 @@ def filtrar_por_tipo():
     if not controle.movimentacoes:
         print('\nNenhuma movimentação cadastrada.')
         return
-    filtro = dados_e_calculos.normaliza_tipo(input('\nFiltrar lista por - [ENTRADA] / [SAÍDA]: '))
+    filtro = arquivo_json.normaliza_tipo(input('\nFiltrar lista por - [ENTRADA] / [SAÍDA]: '))
     while filtro is None:
-        filtro = dados_e_calculos.normaliza_tipo(input('\nOpção inválida. Digite [ENTRADA] / [SAÍDA]: '))
+        filtro = arquivo_json.normaliza_tipo(input('\nOpção inválida. Digite [ENTRADA] / [SAÍDA]: '))
     tipos = controle.filtrar_por_tipo(filtro)
     print()
     for i, mov in tipos:
@@ -50,7 +50,7 @@ def buscar_movimentacao():
     pesquisa = input('\nDigite a descrição exata ou o tipo: ').strip().lower()
     while not pesquisa:
         pesquisa = input('\nOpção inválida. Digite a descrição exata ou o tipo: ').strip().lower()
-    tipo_pesquisado = dados_e_calculos.normaliza_tipo(pesquisa)
+    tipo_pesquisado = arquivo_json.normaliza_tipo(pesquisa)
     descricao_tipo = controle.buscar(pesquisa,tipo_pesquisado)
     print()
     
@@ -110,7 +110,7 @@ def editar_movimentacao():
             novo_tipo = None
             break
         
-        novo_tipo = dados_e_calculos.normaliza_tipo(texto_tipo)
+        novo_tipo = arquivo_json.normaliza_tipo(texto_tipo)
         
         if novo_tipo is None:
             print('\nTipo inválido.')
@@ -126,10 +126,10 @@ def editar_movimentacao():
             
             
 def validar():    
-    tipo = dados_e_calculos.normaliza_tipo(input('Tipo: '))
+    tipo = arquivo_json.normaliza_tipo(input('Tipo: '))
     while tipo is None:
         print('\nTipo inválido')
-        tipo = dados_e_calculos.normaliza_tipo(input('\nDigite Entrada ou Saída: '))
+        tipo = arquivo_json.normaliza_tipo(input('\nDigite Entrada ou Saída: '))
     return tipo
 
 

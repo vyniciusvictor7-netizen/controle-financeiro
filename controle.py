@@ -1,4 +1,4 @@
-import dados_e_calculos
+import arquivo_json
 from movimentacao import Movimentacao
 
 class ControleFinanceiro():
@@ -55,11 +55,11 @@ class ControleFinanceiro():
         lista_completa = list()
         for item in self.movimentacoes:
             lista_completa.append(item.para_dicionario())
-        dados_e_calculos.salvar_dados(lista_completa)
+        arquivo_json.salvar_dados(lista_completa)
 
     def carregar(self):
         self.movimentacoes = list()
-        for dados in dados_e_calculos.carregar_dados():
+        for dados in arquivo_json.carregar_dados():
             objeto = Movimentacao.de_dicionario(dados)
             self.adicionar(objeto)
 

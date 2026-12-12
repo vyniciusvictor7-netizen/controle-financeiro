@@ -29,7 +29,7 @@ Programa útil para pessoas que não têm controle sobre as suas finanças e gos
 - O código é dividido em quatro arquivos:
   - `movimentacao.py`: tem a classe `Movimentacao`, o molde de cada movimentação (descrição, valor, tipo, data e hora e ID). Ela gera a data e o ID sozinha, converte a movimentação em dicionário para salvar no JSON, recria o objeto a partir do JSON mantendo a data e o ID que já estavam gravados e monta o texto que aparece na tela.
   - `controle.py`: tem a classe `ControleFinanceiro`, que guarda a lista de movimentações e faz adicionar, excluir, editar, buscar, filtrar por tipo, calcular os totais e o saldo, salvar e carregar. Não tem `input` nem `print`.
-  - `dados_e_calculos.py`: lê e grava o arquivo JSON e trata o texto do tipo (entrada ou saída).
+  - `arquivo_json.py`: lê e grava o arquivo JSON e trata o texto do tipo (entrada ou saída).
   - `CONTROLE_FINANCEIRO.PY`: tem o menu e todos os `input` e `print` do programa. 
 
 ## Limitações do programa
@@ -44,7 +44,7 @@ Programa útil para pessoas que não têm controle sobre as suas finanças e gos
 ## Como rodar
 
 - Atualmente testado na versão do python 3.12
-- Precisam estar na mesma pasta os arquivos `CONTROLE_FINANCEIRO.PY`, `dados_e_calculos.py`, `controle.py`, `movimentacao.py`
+- Precisam estar na mesma pasta os arquivos `CONTROLE_FINANCEIRO.PY`, `arquivo_json.py`, `controle.py`, `movimentacao.py`
 - Para abrir o programa digite no terminal da pasta onde estão os arquivos `python CONTROLE_FINANCEIRO.PY` se não funcionar tente `py CONTROLE_FINANCEIRO.PY`
 - Os dados ficam guardados em um arquivo JSON com o nome: `movimentacoes.json` (ele é criado dentro da pasta onde o programa está rodando)
 
