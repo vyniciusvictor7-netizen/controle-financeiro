@@ -12,3 +12,12 @@ def test_calcular_total():
     assert entradas == 100.0
     assert saidas == 30.0
 
+def test_saldo():
+    controle = ControleFinanceiro()
+    controle.adicionar(Movimentacao('salario',100.0, 'entrada'))
+    controle.adicionar(Movimentacao('mercado',30.0, 'saída'))
+    
+    total = controle.saldo()
+
+    assert total == 70.0
+
