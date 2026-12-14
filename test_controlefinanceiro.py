@@ -21,3 +21,7 @@ def test_saldo():
 
     assert total == 70.0
 
+def test_saldo_vazio():
+    c = ControleFinanceiro()
+    resultado = c.saldo()
+    assert resultado == 0
