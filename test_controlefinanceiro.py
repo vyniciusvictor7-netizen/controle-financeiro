@@ -33,3 +33,11 @@ def test_excluir_posicao_zero_recusada():
         controle.excluir(0)
     assert len(controle.movimentacoes) == 1
 
+def test_excluir_remove_a_do_meio():
+    controle = ControleFinanceiro()
+    controle.adicionar(Movimentacao('a', 100.0, 'entrada'))
+    controle.adicionar(Movimentacao('b', 50.0, 'saída'))
+    controle.adicionar(Movimentacao('c', 30.0, 'entrada'))
+    controle.excluir(2)
+    assert [m.descricao for m in controle.movimentacoes] == ['a','c']
+
