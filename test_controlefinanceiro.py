@@ -70,3 +70,27 @@ def test_movimentacao_ida_e_volta():
     m_objeto = Movimentacao.de_dicionario(d)
     m_dicionario = m_objeto.para_dicionario()
     assert m_dicionario == d
+
+def test_buscar_por_descricao():
+    controle = ControleFinanceiro()
+    controle.adicionar(Movimentacao('mercado',50.0,'saída'))
+    controle.adicionar(Movimentacao('salario',100.0,'entrada'))
+    controle.adicionar(Movimentacao('padaria',20.0,'saída'))
+    resultado_busca = controle.buscar('mercado', None)
+    assert [posicao for posicao, mov in resultado_busca] == [1]
+
+def test_buscar_por_tipo():
+    controle = ControleFinanceiro()
+    controle.adicionar(Movimentacao('mercado',50.0,'saída'))
+    controle.adicionar(Movimentacao('salario',100.0,'entrada'))
+    controle.adicionar(Movimentacao('padaria',20.0,'saída'))
+    resultado_busca_tipo = controle.buscar('saída', 'saída')
+    assert [posicao for posicao, mov in resultado_busca_tipo] == [1,3]    
+
+def test_busca_sem_resultado():
+    controle = ControleFinanceiro()
+    controle.adicionar(Movimentacao('mercado',50.0,'saída'))
+    controle.adicionar(Movimentacao('salario',100.0,'entrada'))
+    controle.adicionar(Movimentacao('padaria',20.0,'saída'))
+    resultado_busca_sem_resultado = controle.buscar('xyz', None)
+    assert resultado_busca_sem_resultado == []    
