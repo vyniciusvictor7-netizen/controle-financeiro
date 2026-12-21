@@ -41,3 +41,32 @@ def test_excluir_remove_a_do_meio():
     controle.excluir(2)
     assert [m.descricao for m in controle.movimentacoes] == ['a','c']
 
+def test_filtrar_por_tipo_entrada():
+    controle = ControleFinanceiro()
+    controle.adicionar(Movimentacao('a', 100.0, 'entrada'))
+    controle.adicionar(Movimentacao('b', 50.0, 'saída'))
+    controle.adicionar(Movimentacao('c', 30.0, 'saída'))
+    resultado = controle.filtrar_por_tipo('entrada')
+    assert [posicao for posicao, mov in resultado] == [1]
+
+def test_filtrar_por_tipo_saida():
+    controle = ControleFinanceiro()
+    controle.adicionar(Movimentacao('a', 100.0, 'entrada'))
+    controle.adicionar(Movimentacao('b', 50.0, 'saída'))
+    controle.adicionar(Movimentacao('c', 30.0, 'saída'))
+    resultado = controle.filtrar_por_tipo('saída')
+    assert [posicao for posicao, mov in resultado] == [2, 3]
+
+def test_filtrar_por_tipo_sem_resultado():
+    controle = ControleFinanceiro()
+    controle.adicionar(Movimentacao('a', 100.0, 'entrada'))
+    controle.adicionar(Movimentacao('b', 50.0, 'entrada'))       
+    controle.adicionar(Movimentacao('c', 30.0, 'entrada'))
+    resultado_saidas = controle.filtrar_por_tipo('saída')
+    assert resultado_saidas == []
+
+def test_movimentacao_ida_e_volta():
+    d = {'Descricao': 'mercado', 'Valor': 50.0, 'Tipo': 'saída', 'DataHora': '2026-11-01 09:11:43', 'ID': 'abc-123'}
+    m_objeto = Movimentacao.de_dicionario(d)
+    m_dicionario = m_objeto.para_dicionario()
+    assert m_dicionario == d
