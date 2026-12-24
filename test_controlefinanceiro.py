@@ -94,3 +94,22 @@ def test_busca_sem_resultado():
     controle.adicionar(Movimentacao('padaria',20.0,'saída'))
     resultado_busca_sem_resultado = controle.buscar('xyz', None)
     assert resultado_busca_sem_resultado == []    
+
+def test_editar_so_a_descricao():
+    controle = ControleFinanceiro()
+    controle.adicionar(Movimentacao('mercado',50.0,'saída'))
+    controle.editar(1,'padaria',None,None)
+    assert [(m.descricao,m.valor,m.tipo) for m in controle.movimentacoes] == [('padaria',50.0,'saída')]
+    
+
+def test_editar_tudo_none_nao_muda_nada():
+    controle = ControleFinanceiro()
+    controle.adicionar(Movimentacao('mercado',50.0,'saída'))
+    controle.editar(1,None,None,None)
+    assert [(m.descricao,m.valor,m.tipo) for m in controle.movimentacoes] == [('mercado',50.0,'saída')]
+
+def test_editar_valor_e_tipo():
+    controle = ControleFinanceiro()
+    controle.adicionar(Movimentacao('mercado',50.0,'saída'))
+    controle.editar(1,None,20.0,'entrada')
+    assert [(m.descricao,m.valor,m.tipo) for m in controle.movimentacoes] == [('mercado',20.0,'entrada')]
