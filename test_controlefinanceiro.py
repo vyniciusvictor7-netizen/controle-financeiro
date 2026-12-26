@@ -113,3 +113,10 @@ def test_editar_valor_e_tipo():
     controle.adicionar(Movimentacao('mercado',50.0,'saída'))
     controle.editar(1,None,20.0,'entrada')
     assert [(m.descricao,m.valor,m.tipo) for m in controle.movimentacoes] == [('mercado',20.0,'entrada')]
+
+def test_editar_posicao_zero_recusada():
+    controle = ControleFinanceiro()
+    controle.adicionar(Movimentacao('mercado',50.0,'saída'))
+    with pytest.raises(IndexError):
+        controle.editar(0,'x',None,None)  
+    assert [(m.descricao,m.valor,m.tipo) for m in controle.movimentacoes] == [('mercado',50.0,'saída')]
