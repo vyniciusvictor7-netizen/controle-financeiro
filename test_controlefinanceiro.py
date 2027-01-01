@@ -33,36 +33,36 @@ def test_excluir_posicao_zero_recusada():
         controle.excluir(0)
     assert len(controle.movimentacoes) == 1
 
-def test_excluir_remove_a_do_meio():
-    controle = ControleFinanceiro()
-    controle.adicionar(Movimentacao('a', 100.0, 'entrada'))
-    controle.adicionar(Movimentacao('b', 50.0, 'saída'))
-    controle.adicionar(Movimentacao('c', 30.0, 'entrada'))
-    controle.excluir(2)
-    assert [m.descricao for m in controle.movimentacoes] == ['a','c']
+def test_excluir_remove_a_do_meio(controle_com_tres):
+    controle_com_tres.excluir(2)
+    assert [m.descricao for m in controle_com_tres.movimentacoes] == ['a','c']
 
-def test_filtrar_por_tipo_entrada():
+@pytest.fixture
+def controle_com_tres():
     controle = ControleFinanceiro()
     controle.adicionar(Movimentacao('a', 100.0, 'entrada'))
     controle.adicionar(Movimentacao('b', 50.0, 'saída'))
     controle.adicionar(Movimentacao('c', 30.0, 'saída'))
-    resultado = controle.filtrar_por_tipo('entrada')
+    return controle
+
+def test_filtrar_por_tipo_entrada(controle_com_tres):
+    resultado = controle_com_tres.filtrar_por_tipo('entrada')
     assert [posicao for posicao, mov in resultado] == [1]
 
-def test_filtrar_por_tipo_saida():
-    controle = ControleFinanceiro()
-    controle.adicionar(Movimentacao('a', 100.0, 'entrada'))
-    controle.adicionar(Movimentacao('b', 50.0, 'saída'))
-    controle.adicionar(Movimentacao('c', 30.0, 'saída'))
-    resultado = controle.filtrar_por_tipo('saída')
+def test_filtrar_por_tipo_saida(controle_com_tres):
+    resultado = controle_com_tres.filtrar_por_tipo('saída')
     assert [posicao for posicao, mov in resultado] == [2, 3]
 
-def test_filtrar_por_tipo_sem_resultado():
+@pytest.fixture
+def controle_com_tres_entradas():
     controle = ControleFinanceiro()
     controle.adicionar(Movimentacao('a', 100.0, 'entrada'))
     controle.adicionar(Movimentacao('b', 50.0, 'entrada'))       
     controle.adicionar(Movimentacao('c', 30.0, 'entrada'))
-    resultado_saidas = controle.filtrar_por_tipo('saída')
+    return controle
+
+def test_filtrar_por_tipo_sem_resultado(controle_com_tres_entradas):
+    resultado_saidas = controle_com_tres_entradas.filtrar_por_tipo('saída')
     assert resultado_saidas == []
 
 def test_movimentacao_ida_e_volta():
@@ -71,28 +71,24 @@ def test_movimentacao_ida_e_volta():
     m_dicionario = m_objeto.para_dicionario()
     assert m_dicionario == d
 
-def test_buscar_por_descricao():
+@pytest.fixture
+def busca_com_tres_movimentacoes():
     controle = ControleFinanceiro()
     controle.adicionar(Movimentacao('mercado',50.0,'saída'))
     controle.adicionar(Movimentacao('salario',100.0,'entrada'))
     controle.adicionar(Movimentacao('padaria',20.0,'saída'))
-    resultado_busca = controle.buscar('mercado', None)
+    return controle
+
+def test_buscar_por_descricao(busca_com_tres_movimentacoes):
+    resultado_busca = busca_com_tres_movimentacoes.buscar('mercado', None)
     assert [posicao for posicao, mov in resultado_busca] == [1]
 
-def test_buscar_por_tipo():
-    controle = ControleFinanceiro()
-    controle.adicionar(Movimentacao('mercado',50.0,'saída'))
-    controle.adicionar(Movimentacao('salario',100.0,'entrada'))
-    controle.adicionar(Movimentacao('padaria',20.0,'saída'))
-    resultado_busca_tipo = controle.buscar('saída', 'saída')
+def test_buscar_por_tipo(busca_com_tres_movimentacoes):
+    resultado_busca_tipo = busca_com_tres_movimentacoes.buscar('saída', 'saída')
     assert [posicao for posicao, mov in resultado_busca_tipo] == [1,3]    
 
-def test_busca_sem_resultado():
-    controle = ControleFinanceiro()
-    controle.adicionar(Movimentacao('mercado',50.0,'saída'))
-    controle.adicionar(Movimentacao('salario',100.0,'entrada'))
-    controle.adicionar(Movimentacao('padaria',20.0,'saída'))
-    resultado_busca_sem_resultado = controle.buscar('xyz', None)
+def test_busca_sem_resultado(busca_com_tres_movimentacoes):
+    resultado_busca_sem_resultado = busca_com_tres_movimentacoes.buscar('xyz', None)
     assert resultado_busca_sem_resultado == []    
 
 def test_editar_so_a_descricao():
