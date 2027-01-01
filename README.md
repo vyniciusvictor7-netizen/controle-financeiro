@@ -1,58 +1,74 @@
 # Controle Financeiro
 
-Ele serve para ter controle sobre suas finanças, anotar suas movimentações no mês seja elas: recebimento de salário, compras e afins.
-Programa útil para pessoas que não têm controle sobre as suas finanças e gostariam de deixar salvo suas movimentações.
+Programa de terminal para controlar suas finanças: anotar as movimentações do mês, como recebimento de salário, compras e afins, e deixar tudo salvo.
+Serve para quem não tem controle sobre as suas finanças e quer um lugar simples para guardar suas movimentações.
 
 ## Funcionalidades
 
-- Abre um menu do Controle Financeiro com 9 funcionalidades.
-
 ### No menu
 
-1. Cadastrar movimentação (Cadastrar movimentações de entrada e saída)
-2. Listar movimentações (listar todas as suas movimentações com data e a hora em que foi feita)
-3. Ver saldo (Mostra o seu saldo atual)
-4. Ver resumo (Mostra todas as suas entradas, saídas e saldo)
-5. Buscar movimentação (Busca uma movimentação pela descrição ou pelo tipo entrada ou saída)
-6. Excluir movimentação (Exclui uma movimentação pela sua posição)
-7. Filtrar movimentação por tipo (Filtra uma lista pelo tipo de movimentação entrada ou saída)
-8. Editar movimentação (Edita uma movimentação podendo alterar sua descrição, valor e seu tipo)
-9. Encerrar programa (Encerra o programa)
+1. Cadastrar movimentação (entrada ou saída)
+2. Listar movimentações, com data e hora em que foram feitas
+3. Ver saldo atual
+4. Ver resumo (total de entradas, total de saídas e saldo)
+5. Buscar movimentação pela descrição ou pelo tipo
+6. Excluir movimentação pela posição
+7. Filtrar movimentações por tipo
+8. Editar movimentação (descrição, valor e tipo, e cada campo pode ser mantido com ENTER)
+9. Encerrar programa
 
 ### Por trás do programa
 
-- Os dados ficam armazenados em um JSON, para que você não perca nada ao fechar.
-- Na hora do cadastro cada movimentação recebe a descrição, valor, tipo, data, hora e um ID único.
-- Quando o arquivo está vazio ou estragado o programa abre sem erros, começando com uma lista vazia.
-- Na opção 8 (Editar movimentação), se o usuário apertar ENTER sem escrever nada em um campo, o programa mantém o valor atual desse campo.
-- Se o usuário apertar ENTER nos três campos, o programa avisa que nenhuma alteração foi feita e não grava nada no arquivo.
-- O código é dividido em quatro arquivos:
-  - `movimentacao.py`: tem a classe `Movimentacao`, o molde de cada movimentação (descrição, valor, tipo, data e hora e ID). Ela gera a data e o ID sozinha, converte a movimentação em dicionário para salvar no JSON, recria o objeto a partir do JSON mantendo a data e o ID que já estavam gravados e monta o texto que aparece na tela.
-  - `controle.py`: tem a classe `ControleFinanceiro`, que guarda a lista de movimentações e faz adicionar, excluir, editar, buscar, filtrar por tipo, calcular os totais e o saldo, salvar e carregar. Não tem `input` nem `print`.
-  - `arquivo_json.py`: lê e grava o arquivo JSON e trata o texto do tipo (entrada ou saída).
-  - `CONTROLE_FINANCEIRO.PY`: tem o menu e todos os `input` e `print` do programa. 
+- Os dados ficam guardados em um arquivo JSON, para você não perder nada ao fechar.
+- Cada movimentação recebe descrição, valor, tipo, data, hora e um ID único, gerado sozinho.
+- Quando o arquivo está vazio ou estragado, o programa abre sem erro, começando com uma lista vazia.
+- Na edição, ENTER em um campo mantém o valor atual. Se der ENTER nos três campos, o programa avisa que nada mudou e não grava.
+- O programa valida o que o usuário digita: valor maior que zero, tipo entre entrada e saída, descrição não vazia e posição existente.
 
-## Limitações do programa
+### Como o código está organizado
 
-- Quando o arquivo está estragado o programa começa sem avisar e o próximo cadastro grava por cima.
-- O programa ainda não permite que cada pessoa tenha suas movimentações separadas.
-- A data e a hora são definidas no momento em que o usuário cadastra a movimentação, e ele não pode escolher outra.
-- A edição não registra quando a movimentação foi alterada, a data e a hora guardadas são sempre as do cadastro.
-- Para editar e excluir o usuário escolhe pela posição na lista e não pelo ID.
-- O programa ainda não permite filtrar por data e hora ou categoria.
+O código usa programação orientada a objetos e é dividido em quatro arquivos:
+
+- `movimentacao.py`: a classe `Movimentacao`, o molde de cada movimentação. Gera a data e o ID sozinha, converte para dicionário (para salvar no JSON), recria o objeto a partir do JSON mantendo o ID e a data originais e monta o texto mostrado na tela.
+- `controle.py`: a classe `ControleFinanceiro`, que guarda a lista de movimentações e faz adicionar, excluir, editar, buscar, filtrar por tipo, calcular totais e saldo, salvar e carregar. Não tem `input` nem `print`.
+- `arquivo_json.py`: lê e grava o arquivo JSON e trata o texto do tipo (entrada ou saída).
+- `CONTROLE_FINANCEIRO.PY`: o menu, com todos os `input` e `print`. A interface pergunta e valida, e as classes só recebem os dados prontos.
 
 ## Como rodar
 
-- Atualmente testado na versão do python 3.12
-- Precisam estar na mesma pasta os arquivos `CONTROLE_FINANCEIRO.PY`, `arquivo_json.py`, `controle.py`, `movimentacao.py`
-- Para abrir o programa digite no terminal da pasta onde estão os arquivos `python CONTROLE_FINANCEIRO.PY` se não funcionar tente `py CONTROLE_FINANCEIRO.PY`
-- Os dados ficam guardados em um arquivo JSON com o nome: `movimentacoes.json` (ele é criado dentro da pasta onde o programa está rodando)
+1. Tenha o Python instalado (testado na versão 3.12).
+2. Deixe na mesma pasta os arquivos `CONTROLE_FINANCEIRO.PY`, `controle.py`, `movimentacao.py` e `arquivo_json.py`.
+3. No terminal, dentro dessa pasta, rode `python CONTROLE_FINANCEIRO.PY`. Se não funcionar, tente `py CONTROLE_FINANCEIRO.PY`.
+4. Os dados ficam no arquivo `movimentacoes.json`, criado na pasta de onde o programa é executado.
+
+## Testes
+
+O projeto usa o `pytest`. Os testes ficam em `test_controlefinanceiro.py` e cobrem saldo, totais, exclusão, filtro, busca, edição e a conversão de ida e volta da movimentação.
+
+Para rodar:
+
+1. Crie e ative o ambiente virtual: `python -m venv .venv` e depois `.venv\Scripts\Activate.ps1` (no Windows, com PowerShell).
+2. Instale as dependências: `pip install -r requirements.txt`.
+3. Rode `pytest`.
+
+Nos testes, cada um recebe um controle novo (com *fixtures*), então um teste nunca interfere no outro.
+
+## Limitações
+
+- Quando o arquivo está estragado, o programa começa sem avisar, e o próximo cadastro grava por cima.
+- Não existe cadastro de pessoas: todas as movimentações ficam no mesmo arquivo.
+- A data e a hora são as do momento do cadastro, e o usuário não pode escolher outra.
+- A edição não registra quando a movimentação foi alterada.
+- Para editar e excluir, o usuário escolhe pela posição na lista, e não pelo ID.
+- O programa ainda não filtra por data, hora ou categoria.
 
 ## O que aprendi
 
 - Usar POO para organizar o código: a classe `Movimentacao` é o molde, e o `__init__` preenche cada movimentação na hora em que ela é criada.
-- Usar o `self` para cada movimentação guardar seus próprios dados (descrição, valor e tipo), por isso duas movimentações do mesmo molde têm dados diferentes.
-- Usar o `@classmethod` (`de_dicionario`) para recriar uma movimentação a partir do JSON mantendo o ID e a data que já estavam gravados, em vez de gerar novos toda vez que o programa abre.
-- Usar o `raise IndexError` para disparar um erro de propósito, com a mensagem que eu escolhi, quando a posição não existe. A interface captura com `try/except`, e o programa não quebra.
-- Usar parâmetros com valor padrão: o `pedir_valor()` funciona igual no cadastro e ganha uma frase própria na edição, sem eu escrever duas funções.
-- Separar os papéis: a interface pergunta e valida o que o usuário digita, e a classe só recebe os dados prontos, guarda e calcula.
+- Usar o `self` para cada movimentação guardar os próprios dados.
+- Usar o `@classmethod` (`de_dicionario`) para recriar uma movimentação a partir do JSON mantendo o ID e a data que já estavam gravados.
+- Usar o `raise IndexError` para disparar um erro de propósito quando a posição não existe, e o `try/except` da interface para o programa não quebrar.
+- Usar parâmetros com valor padrão: o `pedir_valor()` funciona igual no cadastro e ganha uma frase própria na edição.
+- Separar os papéis: a interface pergunta e valida, e a classe só recebe os dados prontos, guarda e calcula.
+- Escrever testes com `pytest` e provar que eles protegem, quebrando o código de propósito e vendo o teste falhar.
+- Usar `venv` para isolar as bibliotecas do projeto e `requirements.txt` para registrar quais são.
